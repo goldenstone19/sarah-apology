@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sarah ❤️🍦</title>
+
+<style>
+
+body{
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#fff0f5,#fff8f0);
+    text-align:center;
+    margin:0;
+    color:#333;
+}
+
+.hero{
+    padding:100px 20px;
+}
+
+h1{
+    color:#e63946;
+    font-size:3.5rem;
+}
+
+.card{
+    background:white;
+    max-width:800px;
+    margin:30px auto;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+button{
+    background:#e63946;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+    font-size:16px;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+label{
+    display:block;
+    margin:12px 0;
+    cursor:pointer;
+}
+
+#result{
+    margin-top:20px;
+    font-size:18px;
+}
+
+.icecream{
+    font-size:60px;
+}
+
+footer{
+    margin-top:50px;
+    padding:20px;
+    color:#777;
+}
+
+</style>
+</head>
+<body>
+
+<audio id="bgMusic">
+    <source src="YTDown_YouTube_Elvis-Presley-Can-t-Help-Falling-In-Love_Media_vGJTaP6anOU_009_128k.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hero">
+
+    <h1>Sarah ❤️🍦</h1>
+
+    <p>
+        We were supposed to go on an ice cream walk...
+        <br><br>
+        Mission:
+        <br>
+        🍦 Get Ice Cream
+        <br>
+        🚶‍♀️ Walk Together
+        <br>
+        😊 Have Fun
+        <br><br>
+        Somehow I failed before Step 1.
+    </p>
+
+    <button onclick="playMusic()">
+        🎵 Play this if you Dare 
+    </button>
+
+</div>
+
+<div class="card">
+
+    <h2>Official Apology Letter 💌</h2>
+
+    <p>
+        Dear Sarah,
+        <br><br>
+        I would like to sincerely apologize for missing our ice cream walk.
+        <br><br>
+        After a full investigation conducted by highly trained experts
+        (which was just me staring at the ceiling),
+        it has been determined that missing a chance to spend time with you
+        was an extremely bad decision.
+        <br><br>
+        The plan was simple:
+        <br>
+        Meet Sarah ✅
+        <br>
+        Get Ice Cream ✅
+        <br>
+        Have a good time ✅
+        <br><br>
+        Yet somehow I managed to unlock a secret option:
+        <br>
+        Miss Everything ❌
+        <br><br>
+        I'm genuinely sorry.
+        <br><br>
+    
+        <br><br>
+        So please accept this website as evidence that I've spent more time apologizing than it would've taken to actually go on the walk.
+        ❤️
+    </p>
+
+</div>
+
+<div class="card">
+
+    <div class="icecream">🍦🍦🍦</div>
+
+    <h2>Official  Survey</h2>
+
+    <h3>Question 1</h3>
+
+    <p>Should Jimmy be forgiven?</p>
+
+    <label>
+        <input type="radio" name="forgive" value="Yes ❤️">
+        Yes ❤️
+    </label>
+
+    <label>
+        <input type="radio" name="forgive" value="Definitely Yes 😌">
+        Definitely Yes 😌
+    </label>
+
+    <label>
+        <input type="radio" name="forgive" value="Why is this even a question 😂">
+        Why is this even a question 😂
+    </label>
+
+    <hr>
+
+    <h3>Question 2</h3>
+
+    <p>
+        Are you free tomorrow for the ice cream walk
+        that somebody definitely won't miss this time?
+    </p>
+
+    <label>
+        <input type="radio" name="walk" value="Yes 🍦">
+        Yes 🍦
+    </label>
+
+    <label>
+        <input type="radio" name="walk" value="Yes, but you're buying the ice cream 😌">
+        Yes, but you're buying the ice cream 😌
+    </label>
+
+    <label>
+        <input type="radio" name="walk" value="Still yes, but I'm judging you 😒">
+        Still yes, but I'm judging you 😒
+    </label>
+
+    <button onclick="submitSurvey()">
+        Submit Survey ❤️
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<footer>
+    Built with regret, hope, and an ice cream budget 🍦❤️
+</footer>
+
+<script>
+
+function playMusic(){
+
+    const music = document.getElementById("bgMusic");
+
+    music.play()
+    .then(()=>{
+        console.log("playing");
+    })
+    .catch(()=>{
+        alert(
+            "Music couldn't play.\n\n" +
+            "Make sure the file is named:\n" +
+            "young-and-beautiful.mp3"
+        );
+    });
+}
+
+function submitSurvey(){
+
+    const forgive =
+        document.querySelector('input[name="forgive"]:checked');
+
+    const walk =
+        document.querySelector('input[name="walk"]:checked');
+
+    if(!forgive || !walk){
+
+        alert(
+            "🚨 Survey Error 🚨\n\n" +
+            "Please answer both questions first 😌"
+        );
+
+        return;
+    }
+
+    document.getElementById("result").innerHTML = `
+        <h3>Survey Submitted Successfully ❤️</h3>
+
+        <p>
+        Forgiveness Level:
+        <strong>${forgive.value}</strong>
+        </p>
+
+        <p>
+        Ice Cream Walk Status:
+        <strong>${walk.value}</strong>
+        </p>
+
+        <hr>
+
+        <h2>
+        Official Results 🍦
+        </h2>
+
+        <p>
+        Sarah = Amazing ❤️
+        <br>
+        Jimmy = Guilty 😭
+        <br>
+        Recommended Punishment:
+        Buy Sarah Ice Cream 🍦
+        </p>
+    `;
+
+    setTimeout(() => {
+
+        const answer = confirm(
+            "One last question...\n\n" +
+            "Are you free tomorrow? 🍦❤️"
+        );
+
+        if(answer){
+
+            document.getElementById("result").innerHTML += `
+                <h2>
+                🎉 YES DETECTED 🎉
+                </h2>
+
+                <p>
+                Ice Cream Walk Approved 🍦❤️
+                </p>
+            `;
+        }
+
+    },1000);
+}
+
+</script>
+
+</body>
+</html>
